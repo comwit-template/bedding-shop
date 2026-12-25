@@ -230,27 +230,24 @@
 .um-card {
   display: block;
 }
+/* 이름, 가격, 원단을 왼쪽에 차례로 쌓고 오른쪽을 비운다. 옆 상품의 글과 이어져 읽히지 않는다. */
 .um-card-text {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1px 10px;
-  padding: 11px 2px 0;
+  display: block;
+  padding: 11px 16px 0 2px;
   font-size: 15px;
   line-height: 1.45;
 }
+.um-card-text > * {
+  display: block;
+}
 .um-card-text b {
-  grid-column: 1 / -1;
   font-weight: 500;
   letter-spacing: -0.025em;
 }
 .um-card-text > span {
-  grid-row: 2;
   color: var(--ink-soft);
 }
 .um-card-text small {
-  grid-row: 2;
-  grid-column: 2;
-  align-self: center;
   font-size: 13px;
   color: var(--ink-muted);
 }
@@ -291,7 +288,7 @@
 /* 낮은 화면에서도 상품 사진이 다 보이게, 상품이 차지할 높이를 뺀다. */
 .um-room {
   position: relative;
-  height: clamp(460px, 56.25vw, calc(100svh - var(--col) * 0.38 - 66px));
+  height: clamp(460px, 56.25vw, calc(100svh - var(--col) * 0.38 - 86px));
   margin-top: calc(-1 * var(--head) - env(safe-area-inset-top));
   overflow: hidden;
   background: #eeeeec;
@@ -1522,15 +1519,15 @@
     scroll-snap-align: start;
   }
   .um-card-text {
-    display: block;
-    padding-top: 8px;
+    padding: 8px 8px 0 2px;
     font-size: 14px;
   }
-  .um-card-text > span {
-    display: block;
-  }
+  /* 원단은 두 칸 목록에만 적는다. 홈의 좁은 칸에서는 이름과 가격만 남긴다. */
   .um-card-text small {
     display: none;
+  }
+  .shop-section .um-card-text small {
+    display: block;
   }
   .shop-categories {
     gap: 24px;

@@ -23,12 +23,12 @@ export function ProductCard({
       <Shot image={product.images[0]} over={product.images[1]} eager={eager} />
       <span className="um-card-text">
         <b>{product.name}</b>
-        {fabric && <small>{fabric}</small>}
         <span>
           {soldOut
             ? "품절"
             : formatPriceFrom(product.skus.map((item) => item.price))}
         </span>
+        {fabric && <small>{fabric}</small>}
       </span>
     </Link>
   );
