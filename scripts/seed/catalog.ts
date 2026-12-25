@@ -17,8 +17,12 @@ export function samplePhotos(): Record<string, string> {
       ...detail.scenes.map((scene) => scene.image),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
+    ...home.banners.flatMap(({ image, mobileImage }) => [
+      image,
+      ...(mobileImage ? [mobileImage] : []),
+    ]),
     ...home.collections.flatMap((section) => section.image ?? []),
+    ...home.fabrics.map((fabric) => fabric.image),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
 }
@@ -114,6 +118,9 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
+        ...(banner.mobileImage
+          ? { mobileImage: uploaded(banner.mobileImage) }
+          : {}),
         // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
         href: banner.href
           .replace(
@@ -121,15 +128,28 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
             (slug) => categoryIds.get(slug) ?? slug,
           )
           .replace(
-            /(?<=^\/products\/).+$/,
+            /(?<=^\/products\/|[?&](?:duvet|pillow|sheet)=)[^&]+/g,
             (slug) => productIds.get(slug) ?? slug,
           ),
+        productIds: banner.productIds.flatMap((id) => productIds.get(id) ?? []),
       })),
       collections: home.collections.map(({ title, image, products }) => ({
         title,
         ...(image ? { image: uploaded(image) } : {}),
         productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
       })),
+      colors: home.colors,
+      fabrics: home.fabrics.map(({ image, ...fabric }) => ({
+        ...fabric,
+        image: uploaded(image),
+      })),
+      swatchProductId: productIds.get(home.swatchProductId) ?? "",
+      mix: {
+        ...home.mix,
+        duvetCategoryId: categoryIds.get(home.mix.duvetCategoryId) ?? "",
+        pillowCategoryId: categoryIds.get(home.mix.pillowCategoryId) ?? "",
+        sheetCategoryId: categoryIds.get(home.mix.sheetCategoryId) ?? "",
+      },
     });
   return { added, homeKept };
 }

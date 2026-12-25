@@ -6,7 +6,9 @@ export const catalog = {
       db.products.filter(
         (p) =>
           p.status === "active" &&
-          (!filter.categoryId || p.categoryId === filter.categoryId),
+          (!filter.categoryId || p.categoryId === filter.categoryId) &&
+          (!filter.color || p.detail.color === filter.color) &&
+          (!filter.fabric || p.detail.fabric === filter.fabric),
       ),
       filter,
       page,

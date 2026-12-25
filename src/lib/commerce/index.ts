@@ -179,6 +179,8 @@ export const listFilterSchema = z.object({
   categoryId: entityId.optional(),
   search: z.string().trim().max(120).default(""),
   status: z.string().max(40).default(""),
+  color: z.string().trim().max(20).optional(),
+  fabric: z.string().trim().max(20).optional(),
 });
 export type ProductInput = z.infer<typeof productSchema>;
 export type CategoryInput = z.infer<typeof categorySchema>;
@@ -203,10 +205,11 @@ export function optionKey(options: SkuOption[]): string {
 export {
   formatMoney,
   formatPriceRange,
+  formatPriceFrom,
   formatOptions,
   formatOrderNumber,
 } from "./format";
-export const emptyPage = <T,>() => ({
+export const emptyPage = <T>() => ({
   items: [] as T[],
   total: 0,
   page: 1,

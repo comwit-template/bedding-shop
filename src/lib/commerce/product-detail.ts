@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { imageSchema } from "./image";
 
+const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
 const cell = z.string().trim().max(40);
 
 /**
@@ -8,6 +9,18 @@ const cell = z.string().trim().max(40);
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
  */
 export const productDetailSchema = z.object({
+  /** 한글 상품명 위에 가늘게 나오는 영어 이름. */
+  label: z.string().trim().max(30).default(""),
+  /** 색 이름. 홈 문서의 색 이름과 같아야 목록의 거르기에 나온다. */
+  color: z.string().trim().max(20).default(""),
+  /** 침대 사진과 색 단추에 입히는 천의 색. 비우면 한 벌 섞기에 나오지 않는다. */
+  cloth: hex.or(z.literal("")).default(""),
+  /** 줄무늬의 색. 비우면 민무늬다. */
+  stripe: hex.or(z.literal("")).default(""),
+  /** 원단. 홈 문서의 원단 이름과 같아야 목록의 거르기에 나온다. */
+  fabric: z.string().trim().max(20).default(""),
+  /** 세탁과 보관. 위에서부터 차례대로 읽는다. */
+  care: z.array(z.string().trim().min(1).max(160)).max(6).default([]),
   /** 큰 사진과 짧은 글. 위에서부터 이어진다. */
   scenes: z
     .array(
@@ -19,15 +32,17 @@ export const productDetailSchema = z.object({
     )
     .max(12)
     .default([]),
-  /** 옵션 값(예: 검정)에 붙이는 색과 사진. `value` 는 SKU 옵션 값과 같고 `image` 는 이 상품 사진 중 하나의 주소다. */
+  /**
+   * 옵션 값(예: 검정)에 붙이는 색과 사진. `value` 는 SKU 옵션 값과 같고 `image` 는 이 상품 사진 중 하나의 주소다.
+   * 원단 견본은 `color`, `stripe`, `fabric` 으로 천 조각을 보여 준다.
+   */
   swatches: z
     .array(
       z.object({
         value: z.string().trim().min(1).max(60),
-        color: z
-          .string()
-          .regex(/^#[0-9a-f]{6}$/i)
-          .optional(),
+        color: hex.optional(),
+        stripe: hex.optional(),
+        fabric: z.string().trim().max(20).optional(),
         image: z.string().optional(),
       }),
     )

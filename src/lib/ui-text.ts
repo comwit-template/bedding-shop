@@ -196,7 +196,7 @@ export const adminText = {
   noRefund: "—",
 } as const;
 
-/** 제작용 슬롯 표시. 브랜드 화면 문구는 각 브랜드에서 자유롭게 정한다. */
+/** 손님 화면의 문구. */
 export const storefrontText = {
   allProducts: "전체 상품",
   allCategories: "전체",
@@ -204,12 +204,19 @@ export const storefrontText = {
   searchProducts: "상품 검색",
   search: "검색",
   banners: "스토어 배너",
-  previousBanner: "이전 배너",
-  nextBanner: "다음 배너",
+  mix: "섞기",
+  parts: { duvet: "이불", pillow: "베개", sheet: "시트" },
+  fabrics: "원단",
+  swatches: "원단 견본",
+  swatchNote: "화면 색은 실제와 조금 다를 수 있어요.",
+  cart: "장바구니",
+  sampleOrder: "견본 상점이라 실제로 주문되거나 결제되지 않아요.",
   pages: {
     home: "홈",
     products: "상품 목록",
     "product-detail": "상품 상세",
+    mix: "한 벌 섞기",
+    swatches: "원단 견본",
     cart: "장바구니",
     checkout: "주문서",
     "checkout-result": "주문 결과",
@@ -219,6 +226,5 @@ export const storefrontText = {
     orders: "주문 내역",
     "order-detail": "주문 상세",
   },
-  empty: "표시할 상품이 없습니다.",
-  newArrivals: "새 상품",
+  empty: "맞는 상품이 없어요.",
 } as const;

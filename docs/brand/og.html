@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- 공유 이미지 원본. 1200×630 으로 열어 찍은 것이 public/og.png 다. 이름과 사진을 바꾸면 여기도 고친다. -->
+<html lang="ko">
+  <meta charset="utf-8" />
+  <style>
+    @font-face {
+      font-family: Pretendard;
+      src: url(../../src/app/fonts/PretendardVariable.woff2);
+      font-weight: 45 920;
+    }
+    @font-face {
+      font-family: Hanken;
+      src: url(../../src/app/fonts/HankenGroteskVariable.woff2);
+      font-weight: 100 900;
+    }
+    body {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      overflow: hidden;
+      background: #eeeeec;
+      color: #1d2126;
+      font-family: Pretendard;
+    }
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+    h1 {
+      position: absolute;
+      top: 34px;
+      right: 48px;
+      left: 48px;
+      display: flex;
+      justify-content: space-between;
+      margin: 0;
+      font-family: Hanken;
+      font-size: 178px;
+      font-weight: 150;
+      line-height: 0.86;
+    }
+  </style>
+  <img src="../../public/sample/banner-0640.webp" alt="" />
+  <h1>
+    <span style="transform: rotate(-0.6deg)">u</span>
+    <span style="transform: translateY(4px) rotate(0.8deg)">n</span>
+    <span style="transform: translateY(-3px) rotate(-0.7deg)">m</span>
+    <span style="transform: translateY(5px) rotate(1.4deg)">a</span>
+    <span style="transform: translateY(-2px) rotate(-0.5deg)">d</span>
+    <span style="transform: translateY(3px) rotate(1.1deg)">e</span>
+  </h1>
+</html>

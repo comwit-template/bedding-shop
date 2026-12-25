@@ -32,7 +32,7 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   `src/services/app/state/source.ts` picks `src/lib/sample-shop`, and the cart and
   orders stay in the visitor's browser. There is no login or payment.
 - Until then, change products, detail pages, banners and home sections in
-  `src/lib/sample-shop/items.ts`, pictures in `public/sample/`, and the shop name,
+  `src/lib/sample-shop/items.ts`, pictures in `public/sample/` and `public/bed/`, and the shop name,
   opening hours and business details in `src/lib/shop-info.ts`.
 - Before the first deployment, register `SITE_URL` with `upsert_envs` (Deploy, step 1).
   Share images need it; without it they point to `localhost`.
@@ -43,14 +43,15 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
   running on samples with no database or photo storage yet, and give this message to
   copy and fill in:
 
-  > 이 사이트를 우리 가게에 맞게 바꿔 줘.
+  > 이 사이트를 우리 침구 브랜드에 맞게 바꿔 줘.
   >
-  > 상호:
-  > 하는 일:
-  > 전화번호와 이메일:
-  > 주소와 영업시간:
-  > 대표 상품과 가격:
-  > 배송비와 무료 배송 기준:
+  > 브랜드 이름:
+  > 파는 이불, 베개, 시트와 가격:
+  > 크기와 치수표:
+  > 원단과 혼용률, 색 이름:
+  > 세탁법과 제조국:
+  > 원단 견본을 보내는지:
+  > 배송비, 교환·반품 기준, 사업자 정보:
   > 원하는 색이나 분위기:
   >
   > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 상품을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
@@ -62,13 +63,6 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 - "DB 연동해줘", "스토리지 연동해줘", or a request to edit products in the admin, start
   selling or take orders mean the same skill from its connect step, with the sample as it is.
 - Never add a second sample path or connect sample orders to payment.
-
-## First shop request
-
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, shapes the sample shop and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
 
 ## Development Flow
 
@@ -278,8 +272,30 @@ first-time app setup again. Preserve checkout's layout and payment widget lifecy
 when extending navigation. No migration in `migrations/` is applied by the template;
 `open-shop` applies them once the user has agreed.
 
-A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): scenes,
-swatches, facts, table, notice. A home section with an `image` shows it large beside its
+The look is one idea: a bed someone just got out of, seen straight on from its foot end, in a white
+room. The first screen (`MorningStage`) shows the same bed at three times of the morning with three
+sets of linen. The brand name is written on the empty wall above the pillows, so the top third of a
+banner photo stays empty. Each banner names five products (`productIds`) that lie over its lower edge
+and change with it, and its `href` opens that set in `/mix`.
+
+「한 벌 섞기」 (`src/lib/mix.ts`, `MixBoard`, `BedPicture`) is the one signature feature; the home, the
+detail page and `/mix` share it. There is **one** bed photo. `public/bed/` holds its six layers
+(room, sheet, pillow, duvet, stripe, shade), all 1600×1280, and the browser paints
+`detail.cloth` and `detail.stripe` of the chosen products between them. A new color therefore needs no
+photo: fill in the two colors. Never crop, scale or replace one layer alone. To change the bed, run
+`pnpm bed:cut <photo>` (rules for the photo at the top of `scripts/cut-cloth.mjs`). To make a product
+picture in a new color, run `pnpm cloth:dye <photo> <out.webp> <#cloth> [#stripe]`.
+`home.mix.sizes` maps each bed size to an **exact option value** of the duvet, pillow and sheet and to
+the number of pillows. A size sold out for the chosen set and a color sold out in the chosen size are
+disabled; `resolveMix` turns any address into a set that can be bought.
+`/swatches` sells single fabric samples from the product in `home.swatchProductId`; its pieces come
+from `detail.swatches` (color, stripe, fabric).
+Banners need a wide photo (16:9) and a separate portrait one (4:5, `mobileImage`).
+Copy never claims better sleep, allergy prevention or mite protection without a test report from the
+owner. Show the return policy (`shopInfo.exchange`) before ordering: detail page, cart, order sheet.
+
+A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): color, cloth, stripe,
+fabric, scenes, swatches, care, facts, table, notice. A home section with an `image` shows it large beside its
 products, so it also serves as a lookbook entry. Whatever a design adds to a screen must
 be editable in the admin and copied by `pnpm seed:catalog`.
 

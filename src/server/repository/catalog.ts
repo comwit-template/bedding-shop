@@ -59,6 +59,12 @@ export async function findAll(
           like(products.slug, `%${filter.search}%`),
         )
       : undefined,
+    filter.color
+      ? sql`json_extract(${products.detail}, '$.color') = ${filter.color}`
+      : undefined,
+    filter.fabric
+      ? sql`json_extract(${products.detail}, '$.fabric') = ${filter.fabric}`
+      : undefined,
   );
   const rows = await db
     .select()
