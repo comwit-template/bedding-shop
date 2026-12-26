@@ -279,12 +279,13 @@ banner photo stays empty. Each banner names five products (`productIds`) that li
 and change with it, and its `href` opens that set in `/mix`.
 
 「한 벌 섞기」 (`src/lib/mix.ts`, `MixBoard`, `BedPicture`) is the one signature feature; the home, the
-detail page and `/mix` share it. There is **one** bed photo. `public/bed/` holds its six layers
+detail page and `/mix` share it. There is **one** bed. `public/bed/` holds its six layers
 (room, sheet, pillow, duvet, stripe, shade), all 1600×1280, and the browser paints
 `detail.cloth` and `detail.stripe` of the chosen products between them. A new color therefore needs no
 photo: fill in the two colors. Never crop, scale or replace one layer alone. To change the bed, run
-`pnpm bed:cut <photo>` (rules for the photo at the top of `scripts/cut-cloth.mjs`). To make a product
-picture in a new color, run `pnpm cloth:dye <photo> <out.webp> <#cloth> [#stripe]`.
+`pnpm bed:cut <plain photo> [striped photo]`, the same bed twice (rules for both photos at the top of
+`scripts/cut-cloth.mjs`). To make a product
+picture in a new color, run `pnpm cloth:dye <photo> <out.webp> <#cloth> [#stripe] [striped photo]`.
 `home.mix.sizes` maps each bed size to an **exact option value** of the duvet, pillow and sheet and to
 the number of pillows. A size sold out for the chosen set and a color sold out in the chosen size are
 disabled; `resolveMix` turns any address into a set that can be bought.

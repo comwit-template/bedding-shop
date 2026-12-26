@@ -1,8 +1,10 @@
 // 색을 구분해 물들인 사진 한 장을 천마다 나누고, 어떤 색이든 다시 입힌다.
-//   pnpm bed:cut <침대 사진>                          public/bed/ 의 층 여섯 장을 새로 만든다(한 벌 섞기의 침대).
-//   pnpm cloth:dye <사진> <저장할 곳.webp> <천 색> [줄 색]   초록 천을 그 색으로 물들인 상품 사진을 만든다.
+//   pnpm bed:cut <민무늬 이불 사진> [줄무늬 이불 사진]   public/bed/ 의 층 여섯 장을 새로 만든다(한 벌 섞기의 침대).
+//   pnpm cloth:dye <사진> <저장할 곳.webp> <천 색> [줄 색] [줄무늬 사진]   초록 천을 그 색으로 물들인 상품 사진을 만든다.
 //
 // 사진의 색: 이불은 초록(#1fa64a) 바탕에 노란(#ffd400) 가는 줄, 베개는 파랑(#1f4fd8), 시트는 자홍(#e0219a), 나머지는 흰색과 회색.
+// 줄이 있는 천은 같은 자리에서 민무늬와 줄무늬로 두 장을 준비한다. 주름과 경계는 민무늬에서, 줄의 자리는 줄무늬에서 읽어
+// 민무늬로 바꿔도 줄 자국이 남지 않는다. 줄무늬 한 장만 줘도 되지만 그때는 옅은 자국이 남을 수 있다.
 // 상품 사진은 초록 천에 줄이 있으면 노란 줄만 쓴다. 사진에 다른 진한 색이 있으면 안 된다.
 import { mkdirSync } from "node:fs";
 import sharp from "sharp";
@@ -57,8 +59,17 @@ function blur(source, width, height, r) {
  *   stripe  이불 줄의 자리.
  *   shade   주름과 그늘. 0.5 면 고른 색 그대로이고, 작으면 어둡고 크면 밝다(화면의 hard-light 와 같다).
  *   base    색을 뺀 방과 그늘.
+ * striped 는 같은 자리에서 줄만 더한 사진이다. 주면 줄의 자리만 거기서 읽는다.
  */
-export async function splitCloth(photo, [width, height], parts) {
+export async function splitCloth(photo, size, parts, striped) {
+  const split = await readCloth(photo, size, parts);
+  if (!striped) return split;
+  const duvet = split.masks[parts.indexOf("duvet")];
+  const { stripe } = await readCloth(striped, size, parts);
+  return { ...split, stripe: stripe.map((value, i) => value * duvet[i]) };
+}
+
+async function readCloth(photo, [width, height], parts) {
   const { data } = await sharp(photo)
     .resize(width, height, { fit: "cover" })
     .removeAlpha()
@@ -154,7 +165,7 @@ export async function splitCloth(photo, [width, height], parts) {
         `${part} 의 색을 찾지 못했습니다. 사진의 천 색을 확인하세요.`,
       );
     seen.sort((a, b) => a - b);
-    return seen[Math.floor(seen.length * 0.58)];
+    return seen[Math.floor(seen.length * 0.74)];
   });
 
   // 줄이 있던 자리의 그늘은 양옆 바탕에서 가져온다. 민무늬로 바꿔도 줄 자국이 남지 않는다.
@@ -257,9 +268,19 @@ export function dye(split, colors) {
 }
 
 /** 한 벌 섞기가 쓰는 층 여섯 장. 이름은 `src/services/app/_components/bed-picture.tsx` 와 같다. */
-export async function cutBed(photo, folder = "public/bed", size = BED_SIZE) {
+export async function cutBed(
+  photo,
+  striped,
+  folder = "public/bed",
+  size = BED_SIZE,
+) {
   mkdirSync(folder, { recursive: true });
-  const split = await splitCloth(photo, size, ["sheet", "pillow", "duvet"]);
+  const split = await splitCloth(
+    photo,
+    size,
+    ["sheet", "pillow", "duvet"],
+    striped,
+  );
   const { width, height, parts, masks } = split;
   const lossless = { quality: 80, alphaQuality: 90 };
   await gray(split.base, width, height)
@@ -289,16 +310,16 @@ export async function savePicture(image, file) {
 }
 
 if (process.argv[1]?.endsWith("cut-cloth.mjs")) {
-  const [command, photo, out, cloth, stripe] = process.argv.slice(2);
+  const [command, photo, out, cloth, stripe, striped] = process.argv.slice(2);
   if (command === "bed" && photo) {
-    await cutBed(photo);
+    await cutBed(photo, out);
     console.log("public/bed 의 침대를 바꿨습니다. /mix 에서 확인하세요.");
   } else if (command === "dye" && photo && out && cloth) {
-    const split = await splitCloth(photo, [1000, 1250], ["duvet"]);
+    const split = await splitCloth(photo, [1000, 1250], ["duvet"], striped);
     await savePicture(dye(split, { duvet: { cloth, stripe } }), out);
     console.log(`${out} 를 만들었습니다.`);
   } else
     throw new Error(
-      "사용법: pnpm bed:cut <침대 사진>  또는  pnpm cloth:dye <사진> <저장할 곳.webp> <#천색> [#줄색]",
+      "사용법: pnpm bed:cut <민무늬 이불 사진> [줄무늬 이불 사진]  또는  pnpm cloth:dye <사진> <저장할 곳.webp> <#천색> [#줄색] [줄무늬 사진]",
     );
 }
