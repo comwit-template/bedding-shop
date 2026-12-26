@@ -11,7 +11,7 @@ export default function Swatches() {
         <Suspense
           fallback={
             <div className="shop-loading" role="status">
-              원단을 펴는 중…
+              원단 견본을 불러오는 중…
             </div>
           }
         >

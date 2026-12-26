@@ -205,12 +205,12 @@ export const storefrontText = {
   search: "검색",
   banners: "스토어 배너",
   mix: "섞기",
-  parts: { duvet: "이불", pillow: "베개", sheet: "시트" },
+  parts: { duvet: "이불 커버", pillow: "베개 커버", sheet: "시트" },
   fabrics: "원단",
   swatches: "원단 견본",
-  swatchNote: "화면 색은 실제와 조금 다를 수 있어요.",
+  swatchNote: "화면과 실제 원단의 색은 다를 수 있습니다.",
   cart: "장바구니",
-  sampleOrder: "견본 상점이라 실제로 주문되거나 결제되지 않아요.",
+  sampleOrder: "체험용 주문서입니다. 실제 주문 접수나 결제는 진행되지 않습니다.",
   pages: {
     home: "홈",
     products: "상품 목록",
@@ -226,5 +226,5 @@ export const storefrontText = {
     orders: "주문 내역",
     "order-detail": "주문 상세",
   },
-  empty: "맞는 상품이 없어요.",
+  empty: "조건에 맞는 상품이 없습니다.",
 } as const;

@@ -80,11 +80,41 @@ export function MixBoard({
           onClick={() => onPick(shuffleMix(mix, products, pick))}
         >
           <Shuffle />
-          아무렇게나
+          다른 색 조합 보기
         </Button>
       </div>
 
       <div className="um-mix-panel">
+        <section className="um-sizes">
+          <h3>침대 크기</h3>
+          <div role="group" aria-label="침대 크기">
+            {mix.sizes.map(({ name }) => {
+              const [blocked] = soldOutIn(mix, products, pick, name);
+              return (
+                <Button
+                  key={name}
+                  variant="plain"
+                  size="none"
+                  aria-pressed={name === pick.size}
+                  disabled={Boolean(blocked) && name !== pick.size}
+                  onClick={() => onPick({ ...pick, size: name })}
+                >
+                  {name}
+                  {blocked && <small>품절</small>}
+                </Button>
+              );
+            })}
+          </div>
+          <dl>
+            {PARTS.map((part) => (
+              <div key={part}>
+                <dt>{text.parts[part]}</dt>
+                <dd>{withoutName(size[part], size.name)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         {lines.map(({ part, product, count, price }) => (
           <section
             key={part}
@@ -93,8 +123,8 @@ export function MixBoard({
           >
             <header>
               <h3>
-                {text.parts[part]}
-                {count > 1 && <small>{count}장</small>}
+                <span>{text.parts[part]}</span>
+                <small>{count}장</small>
               </h3>
               <Link href={`/products/${product.id}`}>{product.name}</Link>
               <strong>{formatMoney(price)}</strong>
@@ -141,36 +171,6 @@ export function MixBoard({
           </section>
         ))}
 
-        <section className="um-sizes">
-          <h3>침대 크기</h3>
-          <div role="group" aria-label="침대 크기">
-            {mix.sizes.map(({ name }) => {
-              const [blocked] = soldOutIn(mix, products, pick, name);
-              return (
-                <Button
-                  key={name}
-                  variant="plain"
-                  size="none"
-                  aria-pressed={name === pick.size}
-                  disabled={Boolean(blocked) && name !== pick.size}
-                  onClick={() => onPick({ ...pick, size: name })}
-                >
-                  {name}
-                  {blocked && <small>품절</small>}
-                </Button>
-              );
-            })}
-          </div>
-          <dl>
-            {PARTS.map((part) => (
-              <div key={part}>
-                <dt>{text.parts[part]}</dt>
-                <dd>{withoutName(size[part], size.name)}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         <div className="um-mix-buy">
           <strong>{formatMoney(total)}</strong>
           {!me ? (
@@ -179,7 +179,7 @@ export function MixBoard({
             </Button>
           ) : added === key && inCart.length > 0 ? (
             <Button size="lg" variant="outline" asChild>
-              <Link href="/cart">담았어요. 장바구니 보기</Link>
+              <Link href="/cart">장바구니 보기</Link>
             </Button>
           ) : (
             <Button

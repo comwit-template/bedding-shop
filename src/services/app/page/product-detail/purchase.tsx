@@ -8,6 +8,8 @@ import {
   type ProductView,
   type SkuView,
 } from "@/lib/commerce";
+import { SHIPPING_FEE, FREE_SHIPPING_FROM } from "@/lib/sample-shop/shipping";
+import { sampleShop } from "@/lib/shop-mode";
 import { shopInfo } from "@/lib/shop-info";
 import { SwatchLink } from "./swatch-link";
 import { buyableSku } from "@/lib/mix";
@@ -64,7 +66,7 @@ export function Purchase({
   }
   const addedNote = added && (
     <p role="status" className="um-added">
-      장바구니에 담았어요. <Link href="/cart">장바구니 보기</Link>
+      장바구니에 담았습니다. <Link href="/cart">장바구니 보기</Link>
     </p>
   );
   const options = (
@@ -120,7 +122,7 @@ export function Purchase({
         </Button>
       ) : !me ? (
         <Button size="lg" asChild>
-          <Link href="/login">로그인하고 구매하기</Link>
+          <Link href="/login">로그인하기</Link>
         </Button>
       ) : (
         <div className="shop-purchase-actions">
@@ -130,14 +132,14 @@ export function Purchase({
             disabled={blocked}
             onClick={() => void submit(false)}
           >
-            장바구니
+            담기
           </Button>
           <Button
             size="lg"
             disabled={blocked}
             onClick={() => void submit(true)}
           >
-            구매하기
+            담고 장바구니 보기
           </Button>
         </div>
       )}
@@ -146,7 +148,14 @@ export function Purchase({
         <Suspense>
           <SwatchLink productId={product.id} />
         </Suspense>
-        {shopInfo.delivery && <p>배송 · {shopInfo.delivery}</p>}
+        {sampleShop ? (
+          <p>
+            배송비 {formatMoney(SHIPPING_FEE)} ·{" "}
+            {formatMoney(FREE_SHIPPING_FROM)} 이상 무료
+          </p>
+        ) : (
+          shopInfo.delivery && <p>배송 · {shopInfo.delivery}</p>
+        )}
         {shopInfo.exchange && <p>교환·반품 · {shopInfo.exchange}</p>}
       </div>
     </div>
@@ -157,7 +166,7 @@ export function Purchase({
       <div className="shop-buy-bar">
         <span>{formatPriceFrom(product.skus.map((item) => item.price))}</span>
         <Button size="lg" disabled={!canBuy} onClick={() => setOpen(true)}>
-          {canBuy ? "구매하기" : "품절"}
+          {canBuy ? "옵션 선택" : "품절"}
         </Button>
       </div>
       <BottomSheet open={open} onOpenChange={setOpen}>

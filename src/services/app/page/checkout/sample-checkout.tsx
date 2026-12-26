@@ -7,6 +7,7 @@ import { useCart } from "@/services/app/state/cart";
 import { useCheckout } from "@/services/app/state/checkout";
 import { useUser } from "@/services/app/state/user";
 import { AddressSearch } from "@/lib/components/address-search";
+import { Alert } from "@/lib/components/ui/alert";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
@@ -21,9 +22,10 @@ export function SampleCheckout() {
     cart: shopper ? s.cart.load(shopper.id) : s.cart,
     cartActions: s.actions,
   }));
-  const { actions, pending } = useCheckout((s) => ({
+  const { actions, pending, error } = useCheckout((s) => ({
     actions: s.actions,
     pending: s.isSaving,
+    error: s.error,
   }));
   const hydrated = useHydrated();
   if (!cart.data || !hydrated) return null;
@@ -32,7 +34,7 @@ export function SampleCheckout() {
       <main className="shop-section um-checkout">
         <h1 className="shop-page-title">주문서</h1>
         <div className="shop-empty">
-          <p>담은 상품이 없어요.</p>
+          <p>장바구니가 비어 있습니다.</p>
           <Button asChild>
             <Link href="/products">상품 둘러보기</Link>
           </Button>
@@ -56,8 +58,13 @@ export function SampleCheckout() {
           await cartActions.refresh();
         }}
       >
-        <h2>배송지</h2>
+        <p className="um-note">{text.sampleOrder}</p>
+        <h2>배송지 (선택)</h2>
+        <p className="um-note">
+          배송지는 저장하지 않습니다. 실제 개인정보는 입력하지 마세요.
+        </p>
         <AddressFields />
+        {error && <Alert tone="destructive">{error}</Alert>}
         <Button
           className="um-wide"
           type="submit"
@@ -65,10 +72,10 @@ export function SampleCheckout() {
             pending || cart.data.items.some((line) => !line.purchasable)
           }
         >
-          {cart.data.totalLabel} 주문하기
+          {cart.data.totalLabel} 주문 체험하기
         </Button>
         <p className="um-note">
-          {text.sampleOrder} 적은 배송지는 저장하지 않아요.
+          실제 결제와 배송 없이 이 브라우저에만 주문 내역을 저장합니다.
         </p>
       </form>
     </main>

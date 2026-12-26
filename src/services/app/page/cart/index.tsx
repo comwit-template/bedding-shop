@@ -5,6 +5,7 @@ import { formatMoney } from "@/lib/commerce";
 import { useHydrated } from "@/lib/use-hydrated";
 import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
+import { sampleShop } from "@/lib/shop-mode";
 import { shopInfo } from "@/lib/shop-info";
 import { storefrontText as text } from "@/lib/ui-text";
 import { Shot } from "@/services/app/_components/shot";
@@ -23,7 +24,7 @@ export default function Cart() {
           <CartItems userId={me.id} />
         ) : (
           <div className="shop-empty">
-            <p>로그인하면 담아 둔 상품을 볼 수 있어요.</p>
+            <p>로그인 후 장바구니를 확인할 수 있습니다.</p>
             <Button size="lg" asChild>
               <Link href="/login">로그인</Link>
             </Button>
@@ -43,6 +44,7 @@ function CartItems({ userId }: { userId: string }) {
   }));
   const hydrated = useHydrated();
   const cart = state.cart.data;
+  const checkoutLabel = sampleShop ? "체험 주문서 보기" : "주문서 보기";
   if (state.cart.isError)
     return (
       <Alert tone="destructive">
@@ -54,7 +56,7 @@ function CartItems({ userId }: { userId: string }) {
   if (cart.items.length === 0)
     return (
       <div className="shop-empty">
-        <p>아직 담은 상품이 없어요.</p>
+        <p>장바구니가 비어 있습니다.</p>
         <div>
           <Button size="lg" asChild>
             <Link href="/mix">{text.pages.mix}</Link>
@@ -124,11 +126,11 @@ function CartItems({ userId }: { userId: string }) {
         </dl>
         {state.busy || cart.items.some((item) => !item.purchasable) ? (
           <Button size="lg" disabled>
-            주문하기
+            {checkoutLabel}
           </Button>
         ) : (
           <Button size="lg" asChild>
-            <Link href="/checkout">주문하기</Link>
+            <Link href="/checkout">{checkoutLabel}</Link>
           </Button>
         )}
         {shopInfo.exchange && <p className="um-note">{shopInfo.exchange}</p>}

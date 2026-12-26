@@ -48,7 +48,7 @@ export function HomeContent() {
           <h2>{text.fabrics}</h2>
           {home.swatchProductId && (
             <Link href="/swatches" className="um-more">
-              {text.swatches} 받기
+              {text.swatches} 고르기
             </Link>
           )}
           <ul>

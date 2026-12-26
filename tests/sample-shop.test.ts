@@ -244,7 +244,7 @@ it.each([
     expect(cart.total).toBe(cart.subtotal + cart.shippingFee);
     await expect(
       sampleCart.setQuantity(products[0].skus[0].id, 1000),
-    ).rejects.toThrow("까지 담을 수 있어요");
+    ).rejects.toThrow("까지 담을 수 있습니다");
 
     const id = await sampleOrders.place();
     expect((await sampleCart.find()).items).toEqual([]);
@@ -268,4 +268,30 @@ it("shows the same setup message in the admin guide, README and AGENTS", () => {
   const blanks = SETUP_PROMPT.split("\n").filter((line) => line.endsWith(":"));
   expect(blanks.length).toBeGreaterThanOrEqual(5);
   expect(blanks.length).toBeLessThanOrEqual(8);
+});
+
+it("keeps the queen covers and their quantities when the sheet is omitted", async () => {
+  const banner = home.banners.find(({ title }) => title === "6:40")!;
+  const pick = resolveMix(home.mix, products, {
+    ...Object.fromEntries(new URLSearchParams(banner.href.split("?")[1])),
+    size: "퀸",
+  });
+  for (const { part, sku, count } of mixLines(home.mix, products, pick)) {
+    if (part !== "sheet") await sampleCart.setQuantity(sku!.id, count);
+  }
+  expect(await sampleCart.find()).toMatchObject({
+    total: 160000,
+    shippingFee: 0,
+  });
+  const order = await sampleOrders.find(await sampleOrders.place());
+  expect(order).toMatchObject({
+    statusLabel: "체험 주문",
+    paymentLabel: "결제 없음",
+    fulfillmentLabel: "배송 없음",
+    total: 160000,
+    items: [
+      { name: "토마토 줄 이불 커버", quantity: 1, unitPrice: 112000 },
+      { name: "하늘 베개 커버", quantity: 2, unitPrice: 24000 },
+    ],
+  });
 });

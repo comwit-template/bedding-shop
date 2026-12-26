@@ -4,7 +4,7 @@ import Swatches from "@/services/app/page/swatches";
 
 export const metadata = buildMetadata({
   title: text.pages.swatches,
-  description: "이불을 고르기 전에 천 조각을 먼저 받아 색과 촉감을 확인하세요.",
+  description: "침구를 고르기 전 색상과 촉감을 비교할 수 있는 원단 견본입니다.",
   path: "/swatches",
 });
 

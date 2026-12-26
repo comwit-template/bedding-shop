@@ -9,7 +9,7 @@ export function SwatchLink({ productId }: { productId: string }) {
   if (!id || id === productId) return null;
   return (
     <p>
-      {text.swatchNote} <Link href="/swatches">{text.swatches} 먼저 받기</Link>
+      {text.swatchNote} <Link href="/swatches">{text.swatches} 고르기</Link>
     </p>
   );
 }

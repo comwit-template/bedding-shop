@@ -60,7 +60,7 @@ export function MixFields({
     <>
       <Group
         title="한 벌 섞기"
-        help="침대 크기마다 이불, 베개, 시트의 치수와 베개 수를 정합니다. 치수는 상품의 옵션에서 고릅니다. 품절된 치수는 손님이 고를 수 없습니다."
+        help="침대 크기별로 이불 커버, 베개 커버, 시트의 치수를 상품 옵션에서 고르고 베개 커버 수량을 정합니다. 고객은 품절 옵션을 선택할 수 없습니다."
       >
         <div className="grid gap-3 sm:grid-cols-3">
           {PARTS.map((part) => (
@@ -108,16 +108,16 @@ export function MixFields({
                 aria-pressed={mix.defaultSize === size.name}
                 onClick={() => setMix({ defaultSize: size.name })}
               >
-                처음에 고름
+                기본 크기
               </Button>
               <label className="flex items-center gap-2 text-body-sm">
-                베개
+                베개 커버
                 <Input
                   type="number"
                   min={1}
                   max={4}
                   className="w-20"
-                  aria-label={`침대 ${index + 1} 베개 수`}
+                  aria-label={`침대 ${index + 1} 베개 커버 수량`}
                   value={size.pillows}
                   onChange={(event) =>
                     setSize(index, {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import type { ProductView } from "@/lib/commerce";
 import { Button } from "@/lib/components/ui/button";
 import { shopInfo } from "@/lib/shop-info";
@@ -9,7 +9,6 @@ import type { StorefrontView } from "@/lib/storefront";
 import { storefrontText as text } from "@/lib/ui-text";
 import { ProductCard } from "@/services/app/_components/product-card";
 
-const AUTO_MS = 7000;
 /** 배너 아래 끝에 걸쳐 놓는 상품의 수. */
 const ROW = 5;
 /** 자고 일어난 이불처럼 글자마다 조금씩 흐트러진다. [위아래(em), 기울기(도)] */
@@ -42,7 +41,7 @@ const RUFFLE: [y: number, turn: number][][] = [
 
 /**
  * 방금 일어난 침대의 첫 화면. 시각을 누르거나 옆으로 밀면 같은 침대가 다른 빛, 다른 한 벌로 바뀌고 아래 상품 다섯 개도
- * 그 한 벌로 바뀐다. 손대지 않으면 저절로 넘어가고, 움직임을 줄인 기기에서는 넘어가지 않는다.
+ * 그 한 벌로 바뀐다.
  */
 export function MorningStage({
   banners,
@@ -53,7 +52,6 @@ export function MorningStage({
 }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
-  const [auto, setAuto] = useState(true);
   const current = Math.min(index, banners.length - 1);
   const banner = banners[current];
   const row = banner.productIds
@@ -62,28 +60,24 @@ export function MorningStage({
   const ruffle = RUFFLE[current % RUFFLE.length];
 
   const choose = (next: number) => {
-    setAuto(false);
     setIndex((next + banners.length) % banners.length);
   };
-  useEffect(() => {
-    if (
-      !auto ||
-      banners.length < 2 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = window.setTimeout(() => {
-      if (!document.hidden) setIndex((current + 1) % banners.length);
-    }, AUTO_MS);
-    return () => window.clearTimeout(timer);
-  }, [auto, banners.length, current]);
+  const mixLink = /^\/mix(?:\?|$)/.test(banner.href);
+  const caption = (banner.text || mixLink) && (
+    <p className="um-combination">
+      {mixLink ? (
+        <>
+          <span>{banner.text}</span>
+          <Link href={banner.href}>이 침구 색상 바꾸기</Link>
+        </>
+      ) : (
+        <Link href={banner.href}>{banner.text}</Link>
+      )}
+    </p>
+  );
 
   return (
-    <section
-      aria-label={text.banners}
-      className="um-stage"
-      onFocus={() => setAuto(false)}
-    >
+    <section aria-label={text.banners} className="um-stage">
       <div
         className="um-room"
         onTouchStart={({ touches }) => {
@@ -160,13 +154,10 @@ export function MorningStage({
               ))}
             </div>
           )}
-          {banner.text && (
-            <p>
-              <Link href={banner.href}>{banner.text}</Link>
-            </p>
-          )}
+          {caption}
         </div>
       </div>
+      {caption}
       {row.length > 0 && (
         <ul
           className="um-row"

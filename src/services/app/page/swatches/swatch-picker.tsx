@@ -96,7 +96,7 @@ export function SwatchPicker() {
           </Button>
         ) : added ? (
           <Button size="lg" variant="outline" asChild>
-            <Link href="/cart">담았어요. 장바구니 보기</Link>
+            <Link href="/cart">장바구니 보기</Link>
           </Button>
         ) : (
           <Button

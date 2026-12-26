@@ -11,7 +11,7 @@ export default function Mix() {
         <Suspense
           fallback={
             <div className="shop-loading" role="status">
-              침대를 펴는 중…
+              침구 조합을 불러오는 중…
             </div>
           }
         >

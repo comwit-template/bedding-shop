@@ -51,8 +51,8 @@ export function pictureSize(file: string): [width: number, height: number] {
 }
 
 export const categories: { id: string; name: string; image?: string }[] = [
-  { id: "duvet", name: "이불" },
-  { id: "pillow", name: "베개" },
+  { id: "duvet", name: "이불 커버" },
+  { id: "pillow", name: "베개 커버" },
   { id: "sheet", name: "시트" },
   { id: "blanket", name: "담요" },
   { id: "filling", name: "솜" },
@@ -78,27 +78,27 @@ export const fabrics = [
   {
     name: "퍼케일",
     image: "fabric-percale.webp",
-    text: "촘촘한 평직. 바스락거리고 서늘해요.",
+    text: "촘촘하게 짠 평직 원단으로, 바스락거리고 서늘한 촉감이 특징입니다.",
   },
   {
     name: "워시드 코튼",
     image: "fabric-washed.webp",
-    text: "한 번 빨아 나온 면. 처음부터 구김이 있어요.",
+    text: "한 번 세탁한 면이라 처음부터 자연스러운 주름이 있습니다.",
   },
   {
     name: "리넨",
     image: "fabric-linen.webp",
-    text: "굵기가 고르지 않은 마직. 빨수록 부드러워요.",
+    text: "실의 굵기가 불규칙해 결이 뚜렷하고 세탁할수록 부드럽습니다.",
   },
   {
     name: "새틴",
     image: "fabric-satin.webp",
-    text: "면을 수자직으로 짜 매끄럽고 은은하게 빛나요.",
+    text: "면을 수자직으로 짜서 표면이 매끄럽고 윤기가 은은합니다.",
   },
   {
     name: "와플",
     image: "fabric-waffle.webp",
-    text: "네모난 결이 도톰하게 올라온 담요 천이에요.",
+    text: "사각 무늬가 도톰하게 솟은 담요 원단입니다.",
   },
 ];
 
@@ -158,18 +158,6 @@ export const mix = {
 /** 원단 견본 화면에서 고르는 상품. */
 export const swatchProduct = "swatch";
 
-/** 판매자만 아는 정보. 견본에는 지어 적지 않는다. */
-const TO_FILL = "라벨에 적힌 그대로 채울 자리예요";
-export const labelFacts: [name: string, value: string][] = [
-  ["섬유 혼용률", TO_FILL],
-  ["치수", "실제로 잰 치수로 채울 자리예요"],
-  ["세탁법", TO_FILL],
-  ["제조국", TO_FILL],
-  ["제조·판매업자", TO_FILL],
-];
-
-export const detailNotice = "사진은 AI로 만들었고 가격, 치수, 재고는 예시예요.";
-
 const options = (name: string, prices: Record<string, number>) => ({
   price: Object.values(prices)[0],
   options: [{ name, values: Object.keys(prices) }],
@@ -192,41 +180,41 @@ const sheetSizes = (s: number, ss: number, q: number, k: number) =>
     [SHEET.king]: k,
   });
 
-const wash = [
-  "라벨에 적힌 세탁법을 먼저 따라요.",
-  "짙은 색은 처음 두세 번 따로 빨아요.",
-  "단추를 잠그고 뒤집어 세탁망에 넣어요.",
-  "속까지 마른 다음에 개요. 덜 마른 채로 개면 냄새가 나요.",
+const wash = (hasButtons = false) => [
+  "세탁 전 제품 라벨의 주의 사항을 먼저 확인해 주세요.",
+  "짙은 색은 처음 두세 번 따로 세탁해 주세요.",
+  ...(hasButtons ? ["단추를 잠그고 커버를 뒤집어 세탁망에 넣어 주세요."] : []),
+  "냄새가 나지 않도록 속까지 완전히 말린 뒤 보관해 주세요.",
 ];
 const line = {
   image: "care-line.webp",
-  title: "바람이 드는 곳에 널어요",
-  text: "젖었을 때 네 귀를 잡고 한 번 털면 구김이 덜해요.",
+  title: "통풍이 잘되는 곳에서 건조",
+  text: "젖은 상태에서 모서리를 잡고 한 번 털어 널면 구김이 덜합니다.",
 };
 const fold = {
   image: "care-fold.webp",
-  title: "헐겁게 개어 둬요",
-  text: "비닐 대신 천 주머니에 넣고, 가끔 꺼내 바람을 쐬어요.",
+  title: "느슨하게 접어 보관",
+  text: "비닐 대신 천 주머니에 넣고 가끔 꺼내 환기해 주세요.",
 };
 const washing = {
   image: "care-wash.webp",
-  title: "세탁조는 반만 채워요",
-  text: "이불이 물속에서 돌 자리가 있어야 고르게 빨려요.",
+  title: "세탁물은 세탁조의 절반까지",
+  text: "침구가 물속에서 충분히 움직여야 골고루 빨립니다.",
 };
 const button = {
   image: "detail-button.webp",
   title: "발치에 단추 다섯 개",
-  text: "안쪽 네 귀의 끈에 솜을 묶고, 아래를 단추로 잠가요.",
+  text: "안쪽 네 모서리의 끈으로 이불솜을 고정한 뒤 아래쪽 단추를 잠가 주세요.",
 };
 const flap = {
   image: "detail-flap.webp",
   title: "안으로 접어 넣는 입구",
-  text: "단추나 지퍼 없이 덮개 안쪽으로 베개를 밀어 넣어요.",
+  text: "베개솜을 넣고 안쪽 덮개로 감싸 주세요. 단추나 지퍼가 없습니다.",
 };
 const corner = {
   image: "detail-corner.webp",
-  title: "네 귀퉁이를 잡는 고무줄",
-  text: "매트리스 밑까지 감싸요. 두께 35cm까지 들어가요.",
+  title: "네 모서리에 고무줄",
+  text: "두께 35cm 이하의 매트리스에 맞습니다. 고무줄을 매트리스 아래로 당겨 고정해 주세요.",
 };
 
 type Cover = Pick<
@@ -240,13 +228,17 @@ const cover = (item: Cover, rest: Partial<SampleItem>): SampleItem => ({
   price: 0,
   cloth: item.color && CLOTH[item.color],
   images: [`${item.id}.webp`, `${item.id}-bed.webp`],
-  care: wash,
-  facts: labelFacts,
+  care: wash(),
   ...rest,
   ...item,
 });
 const duvet = (item: Cover, prices: ReturnType<typeof duvetSizes>) =>
-  cover(item, { category: "duvet", ...prices, scenes: [button, line] });
+  cover(item, {
+    category: "duvet",
+    ...prices,
+    care: wash(true),
+    scenes: [button, line],
+  });
 const pillow = (item: Cover, prices: ReturnType<typeof pillowSizes>) =>
   cover(item, { category: "pillow", ...prices, scenes: [flap, washing] });
 const sheet = (item: Cover, prices: ReturnType<typeof sheetSizes>) =>
@@ -263,7 +255,7 @@ export const items: SampleItem[] = [
       stripe: CLOTH["토마토"],
       fabric: "퍼케일",
       description:
-        "흰 바탕에 토마토색 실로 가는 줄을 짜 넣었어요. 앞뒤가 같은 무늬라 뒤집어 덮어도 돼요.",
+        "흰 퍼케일에 토마토색 실로 가는 줄을 넣었습니다. 앞뒤 무늬가 같아 양면으로 쓸 수 있습니다.",
     },
     duvetSizes(89000, 94000, 112000, 124000),
   ),
@@ -275,7 +267,7 @@ export const items: SampleItem[] = [
       color: "하늘",
       fabric: "워시드 코튼",
       description:
-        "맑은 날 아침 같은 옅은 하늘색이에요. 한 번 빨아 나와 처음 덮는 날부터 헐렁하고 편해요.",
+        "옅은 하늘색 면을 한 번 세탁해 자연스러운 잔주름을 살렸습니다.",
     },
     duvetSizes(96000, 102000, 119000, 132000),
   ),
@@ -289,7 +281,7 @@ export const items: SampleItem[] = [
       stripe: CLOTH["파랑"],
       fabric: "퍼케일",
       description:
-        "줄이 셔츠처럼 가늘어 멀리서는 옅은 파랑으로 보여요. 빨간 베개와 특히 잘 어울려요.",
+        "가는 파란 줄이 촘촘해 멀리서는 옅은 파란색으로 보입니다. 토마토색 베개 커버와 조합하면 대비가 뚜렷합니다.",
     },
     duvetSizes(89000, 94000, 112000, 124000),
   ),
@@ -301,7 +293,7 @@ export const items: SampleItem[] = [
       color: "흰색",
       fabric: "퍼케일",
       description:
-        "바스락거리는 흰 이불이에요. 베개와 시트에 색을 쓰고 싶을 때 가운데를 비워 줘요.",
+        "바스락거리는 촉감의 흰 퍼케일입니다. 무늬가 없어 베개 커버와 시트 색이 돋보입니다.",
     },
     duvetSizes(79000, 84000, 99000, 109000),
   ),
@@ -314,7 +306,7 @@ export const items: SampleItem[] = [
       fabric: "워시드 코튼",
       soldOut: [DUVET.king],
       description:
-        "잘 녹은 버터 색이에요. 하늘색 시트 위에 올리면 방이 한결 밝아 보여요.",
+        "버터처럼 옅은 노란색의 워시드 코튼입니다. 하늘색 시트와 부드러운 대비를 이룹니다.",
     },
     duvetSizes(96000, 102000, 119000, 132000),
   ),
@@ -327,7 +319,7 @@ export const items: SampleItem[] = [
       fabric: "리넨",
       soldOut: [DUVET.single],
       description:
-        "굵은 리넨에 토마토색을 깊게 물들였어요. 이불 하나로 방의 색이 정해져요.",
+        "굵은 리넨에 토마토색을 진하게 물들여 원단의 결이 선명합니다.",
     },
     duvetSizes(168000, 178000, 209000, 229000),
   ),
@@ -339,7 +331,7 @@ export const items: SampleItem[] = [
       color: "하늘",
       fabric: "워시드 코튼",
       description:
-        "줄무늬 이불 옆에 놓기 좋은 옅은 하늘색이에요. 구김이 자연스러워 다리지 않아도 돼요.",
+        "옅은 하늘색에 자연스러운 주름이 있는 워시드 코튼입니다. 토마토 줄 이불 커버와 잘 어울립니다.",
     },
     pillowSizes(24000, 29000),
   ),
@@ -351,7 +343,7 @@ export const items: SampleItem[] = [
       color: "토마토",
       fabric: "리넨",
       description:
-        "흰 이불에 하나만 놓아도 눈에 띄는 색이에요. 빨수록 색이 조금씩 부드러워져요.",
+        "흰 이불 커버와 대비가 뚜렷한 토마토색 리넨입니다. 세탁할수록 색감이 조금씩 부드러워집니다.",
     },
     pillowSizes(39000, 45000),
   ),
@@ -363,7 +355,7 @@ export const items: SampleItem[] = [
       color: "흰색",
       fabric: "퍼케일",
       description:
-        "뺨에 닿는 면이 서늘하고 바스락거려요. 어느 이불과도 맞아요.",
+        "흰 퍼케일을 촘촘하게 짜서 뺨에 닿는 감촉이 서늘하고 바스락거립니다.",
     },
     pillowSizes(19000, 24000),
   ),
@@ -375,7 +367,7 @@ export const items: SampleItem[] = [
       color: "버터",
       fabric: "워시드 코튼",
       description:
-        "파랑 줄 이불과 짝이 좋은 옅은 노랑이에요. 두 개를 나란히 놓으면 더 밝아요.",
+        "파랑 줄 이불 커버와 잘 어울리는 옅은 노란색 워시드 코튼입니다.",
     },
     pillowSizes(24000, 29000),
   ),
@@ -387,7 +379,7 @@ export const items: SampleItem[] = [
       color: "분홍",
       fabric: "새틴",
       description:
-        "토마토색에 흰색을 많이 섞은 분홍이에요. 면을 수자직으로 짜서 매끄러워요.",
+        "토마토색에 흰색을 섞은 듯한 연분홍입니다. 면을 수자직으로 짜서 표면이 매끄럽습니다.",
     },
     pillowSizes(29000, 35000),
   ),
@@ -400,7 +392,7 @@ export const items: SampleItem[] = [
       fabric: "새틴",
       soldOut: [PILLOW.large],
       description:
-        "검정보다 부드러운 짙은 남색이에요. 옅은 색 사이에 하나만 섞어 보세요.",
+        "검정에 가까운 짙은 남색에 새틴 특유의 은은한 윤기가 납니다.",
     },
     pillowSizes(29000, 35000),
   ),
@@ -412,7 +404,7 @@ export const items: SampleItem[] = [
       color: "흰색",
       fabric: "퍼케일",
       description:
-        "가장 먼저 깔아 두는 흰 시트예요. 고무줄이 빙 둘러 있어 뒤척여도 벗겨지지 않아요.",
+        "흰 퍼케일 시트의 가장자리에 고무줄을 둘러 매트리스 밑까지 감쌉니다.",
     },
     sheetSizes(49000, 53000, 62000, 69000),
   ),
@@ -424,7 +416,7 @@ export const items: SampleItem[] = [
       color: "하늘",
       fabric: "워시드 코튼",
       description:
-        "이불을 젖혔을 때 드러나는 하늘색이에요. 버터색 이불 밑에 깔아 보세요.",
+        "자연스러운 주름이 있는 하늘색 시트입니다. 버터색 이불 커버와 잘 어울립니다.",
     },
     sheetSizes(56000, 60000, 69000, 76000),
   ),
@@ -436,7 +428,8 @@ export const items: SampleItem[] = [
       color: "버터",
       fabric: "워시드 코튼",
       soldOut: [SHEET.super],
-      description: "흰 이불 밑에 깔면 가장자리로 노란 빛이 새어 나와요.",
+      description:
+        "흰 이불 커버와 함께 쓰면 가장자리로 옅은 노란색이 보입니다.",
     },
     sheetSizes(56000, 60000, 69000, 76000),
   ),
@@ -449,7 +442,7 @@ export const items: SampleItem[] = [
       fabric: "새틴",
       soldOut: [SHEET.single],
       description:
-        "매끄러운 새틴 시트예요. 토마토 줄 이불과 같은 계열이라 섞기 쉬워요.",
+        "매끄러운 연분홍 새틴 시트입니다. 토마토 줄 이불 커버와 색조가 비슷합니다.",
     },
     sheetSizes(64000, 69000, 79000, 87000),
   ),
@@ -463,11 +456,10 @@ export const items: SampleItem[] = [
     cloth: CLOTH["토마토"],
     fabric: "와플",
     description:
-      "발치에 걸쳐 두었다가 새벽에 끌어 올리는 담요예요. 결이 도톰해 가볍게 덮여요.",
+      "사각 무늬가 도톰한 와플 담요입니다. 발치에 걸치거나 몸을 덮을 수 있는 두 가지 크기가 있습니다.",
     images: ["blanket-tomato.webp", "blanket-chair.webp"],
-    care: wash,
+    care: wash(),
     scenes: [line, fold],
-    facts: labelFacts,
   },
   {
     id: "blanket-sky",
@@ -479,11 +471,10 @@ export const items: SampleItem[] = [
     cloth: CLOTH["하늘"],
     fabric: "와플",
     description:
-      "여름에는 이불 대신, 겨울에는 이불 위에 한 장 더 덮는 담요예요.",
+      "여름에는 한 장만 덮고 겨울에는 이불 위에 덧덮기 좋은 하늘색 와플 담요입니다.",
     images: ["blanket-sky.webp", "blanket-chair.webp"],
-    care: wash,
+    care: wash(),
     scenes: [line, fold],
-    facts: labelFacts,
   },
   {
     id: "filling-duvet",
@@ -492,11 +483,10 @@ export const items: SampleItem[] = [
     category: "filling",
     ...duvetSizes(69000, 74000, 89000, 99000),
     description:
-      "커버 안쪽 끈에 묶는 이불솜이에요. 네 귀에 고리가 있어 한쪽으로 쏠리지 않아요.",
+      "네 모서리에 고리가 있어 커버 안쪽 끈으로 이불솜을 고정할 수 있습니다.",
     images: ["filling-duvet.webp"],
-    care: wash,
+    care: wash(),
     scenes: [button, washing],
-    facts: labelFacts,
   },
   {
     id: "filling-pillow",
@@ -504,11 +494,11 @@ export const items: SampleItem[] = [
     label: "pillow inner",
     category: "filling",
     ...pillowSizes(18000, 23000),
-    description: "눌러도 천천히 돌아오는 보통 높이의 베개솜이에요.",
+    description:
+      "보통 높이의 베개솜으로, 눌렀다 놓으면 천천히 원래 모양으로 돌아옵니다.",
     images: ["filling-pillow.webp"],
-    care: wash,
+    care: wash(),
     scenes: [flap, washing],
-    facts: labelFacts,
   },
 ];
 
@@ -532,9 +522,9 @@ items.push({
   options: [{ name: "원단", values: pieces.map(({ value }) => value) }],
   swatches: pieces,
   description:
-    "손바닥만 한 천 조각이에요. 방 안의 빛에서 색을 보고 만져 본 다음 고르세요.",
+    "10 × 10cm 크기의 원단으로 침실 조명 아래에서 색과 촉감을 비교할 수 있습니다.",
   images: ["swatch.webp"],
-  facts: [["크기", "10 × 10cm"], ...labelFacts.slice(0, 1)],
+  facts: [["크기", "10 × 10cm"]],
 });
 
 /** 첫 화면 배너. 같은 침대의 아침 세 장면이고, 장면마다 PC 용 16:9 와 휴대폰용 4:5 를 따로 둔다. */
@@ -554,7 +544,7 @@ export const banners: {
     mobileImage: "banner-0640-m.webp",
     alt: "낮은 아침 햇빛이 드는 흰 방, 토마토색 줄무늬 이불이 반쯤 젖혀진 침대에 하늘색 베개 두 개",
     title: "6:40",
-    text: "토마토 줄 이불, 하늘 베개",
+    text: "토마토 줄 · 하늘 · 흰색",
     color: "#eeeeec",
     set: ["duvet-tomato-stripe", "pillow-sky", "sheet-white"],
     items: [
@@ -570,7 +560,7 @@ export const banners: {
     mobileImage: "banner-0810-m.webp",
     alt: "고른 아침빛이 도는 흰 방, 파란 줄무늬 이불이 옆으로 밀린 침대에 분홍 베개 두 개",
     title: "8:10",
-    text: "파랑 줄 이불, 분홍 베개",
+    text: "파랑 줄 · 분홍 · 흰색",
     color: "#eef1f3",
     set: ["duvet-blue-stripe", "pillow-pink", "sheet-white"],
     items: [
@@ -586,7 +576,7 @@ export const banners: {
     mobileImage: "banner-1130-m.webp",
     alt: "한낮의 밝은 흰 방, 버터색 이불을 걷어 낸 침대에 토마토색 베개 두 개와 하늘색 시트",
     title: "11:30",
-    text: "버터 이불, 토마토 베개, 하늘 시트",
+    text: "버터 · 토마토 · 하늘",
     color: "#f7f7f5",
     set: ["duvet-butter", "pillow-tomato", "sheet-sky"],
     items: [
@@ -601,7 +591,7 @@ export const banners: {
 
 export const sections: { title: string; image?: string; items: string[] }[] = [
   {
-    title: "이불부터",
+    title: "이불 커버",
     items: [
       "duvet-tomato-stripe",
       "duvet-sky",
@@ -612,7 +602,7 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "베개는 다른 색으로",
+    title: "베개 커버는 다른 색으로",
     items: [
       "pillow-tomato",
       "pillow-sky",
@@ -623,12 +613,12 @@ export const sections: { title: string; image?: string; items: string[] }[] = [
     ],
   },
   {
-    title: "젖히면 보이는 시트",
+    title: "매트리스 시트",
     image: "section-sheet.webp",
     items: ["sheet-sky", "sheet-butter", "sheet-pink", "sheet-white"],
   },
   {
-    title: "속에 넣고, 위에 걸치고",
+    title: "이불솜 · 베개솜 · 담요",
     items: ["filling-duvet", "filling-pillow", "blanket-tomato", "blanket-sky"],
   },
 ];

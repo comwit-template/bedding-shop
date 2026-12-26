@@ -5,7 +5,7 @@ import Mix from "@/services/app/page/mix";
 export const metadata = buildMetadata({
   title: text.pages.mix,
   description:
-    "침대 사진 위에서 이불, 베개, 시트의 색을 따로 바꿔 보고 침대 크기에 맞게 한 번에 담아요.",
+    "침대 크기에 맞춰 이불 커버, 베개 커버, 시트의 색을 조합하고 품목별 가격과 합계를 확인할 수 있습니다.",
   path: "/mix",
 });
 
